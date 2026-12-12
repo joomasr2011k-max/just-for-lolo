@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12/12 • لولو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120d14;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #fff7fb;
+      --muted: #d8c4d2;
+      --accent: #ff6b9d;
+      --accent-2: #ffb3c6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(255, 107, 157, 0.24), transparent 38%),
+        radial-gradient(circle at bottom left, rgba(255, 179, 198, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    .lock-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 107, 157, 0.18);
+      color: var(--accent-2);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+
+    input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      text-align: center;
+      direction: ltr;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #ff8fb3);
+      color: #1a0b13;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .error {
+      margin-top: 10px;
+      min-height: 22px;
+      font-size: 14px;
+      color: #ff9bb8;
+      font-weight: 600;
+    }
+
+    .hidden { display: none; }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 18px 64px;
+    }
+
+    .hero, .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 22px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 { font-size: clamp(28px, 5vw, 42px); }
+
+    .letter, .dua-text {
+      margin-top: 14px;
+      font-size: 17px;
+      color: #fff0f6;
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 18px;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 21px;
+      margin-bottom: 14px;
+    }
+
+    /* عدّاد الوقت */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(65px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .timer-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+
+    .timer-num {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      color: var(--accent-2);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* قائمة الأغاني */
+    .audio-note {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .playlist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .track-btn {
+      width: 100%;
+      margin-top: 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: right;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .track-btn.active {
+      background: rgba(255, 107, 157, 0.22);
+      border-color: var(--accent);
+      color: var(--accent-2);
+    }
+
+    .player-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ctrl-btn {
+      margin-top: 0;
+      padding: 10px 12px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    audio {
+      width: 100%;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    figure {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    figure img, figure video {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    figcaption {
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .dua-card {
+      background: rgba(255, 107, 157, 0.08);
+      border-color: rgba(255, 179, 198, 0.28);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main id="lockScreen" class="lock-screen">
+    <form id="lockForm" class="lock-box">
+      <span class="pill">12 / 12</span>
+      <h1>أهلاً يا لولو</h1>
+      <p class="sub">المكان ده معمول ليكي إنتي بس، يا لوجي.</p>
+      <input id="passwordInput" type="password" placeholder="اكتبي الباسورد هنا" autocomplete="off" required />
+      <button type="submit">افتحي الرسالة</button>
+      <p class="hint">تلميح: جملة بالإنجليزي معناها «معاكي إلى الأبد»</p>
+      <div id="errorMsg" class="error"></div>
+    </form>
+  </main>
+
+  <div id="siteContent" class="container hidden">
+    <section class="hero">
+      <span class="pill">12 / 12 • لوجي</span>
+      <h1>كل 12/12 وإنتي أحلى حاجة في أيامي يا لولو</h1>
+      <p class="letter">يا لوجي،
+بصي أنا مش شاطر أوي في الكلام المنمّق وبتكسف أبان رومانسي بزيادة، فخليني أتكلم معاكي بطريقتي عادي 😂
+12/12 ده حجة لطيفة أوي عشان ألمّلك شوية صور وفيديوهات وأعمل فيها الواد الجامد اللي بيعمل مواقع، مع إني طلعت عيني عقبال ما ظبطت الفولدر أصلاً 😂💀
+
+بس بعيد عن الهزار شوية…
+إنتي بجد أكتر حد برتاحله من غير مجهود. يعني ممكن أبقى طالع عيني طول اليوم، وماليش خلق أكلم حد، وأول ما أشوفك أو أسمع صوتك ألاقي نفسي بهزر وبضحك كأن مفيش حاجة حصلت 🤍
+بحب تفاصيلك العبيطة قبل الحلوة. بحب لما تتعصبي على حاجة تافهة وبعدها بخمس دقايق تضحكي وتنسي إنتي كنتي زعلانة ليه أصلاً 😂 بحب طريقتك وإنتي بتحكيلي قصة طويلة أوي وفي النص تنسي كنتي بتقولي إيه وتكملي عادي وأنا عامل نفسي فاهم ومتابع 😌
+
+وعارف إننا ساعات بنرخم على بعض، وساعات بنقفش على حاجات لو حكيناها لحد تاني هيضحك علينا، بس الغريب إني حتى وإحنا متخانقين ببقى عايز أرجع أحكيلك اللي حصل في يومي 😅 مفيش حد تاني بعرف أبقى على طبيعتي معاه كده من غير ما أحسب الكلام.
+
+يا لولو، إنتي مش بس البنت اللي بحبها، إنتي صاحبتي، والونس بتاعي، وأكتر حد وجوده بيفرق في يومي بجد ✨
+مش عايز وعود كبيرة ولا كلام أفلام بيتنسي تاني يوم. عايز بس نفضل كده: نضحك على حاجات ملهاش لازمة، نعمل ذكريات جديدة حتى في القعدات العادية، ونستحمل بعض لما الدنيا تقفل شوية 🫶
+
+ولو حد سألني إيه أحلى حاجة حصلتلي، مش هعرف أشرحله، هوريله ضحكتك وخلاص… بس مش هوريه صورنا عشان أنا بغير عادي يعني، خلّينا واضحين 😂🤍
+
+كل 12/12 وإنتي جنبي يا لوجي، ويا رب نفضل نكبر ونعقل سوا — أو بلاش نعقل أوي عشان ما نبقاش مملين 😂✨</p>
+      <p class="signature">معاكي إلى الأبد — With you forever 🤍</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">عدّاد الوقت مع بعض ⏳</h2>
+      <p class="audio-note">الوقت بيمر ثانية بثانية من بداية الحكاية.</p>
+      <div class="timer-grid">
+        <div class="timer-box">
+          <div id="daysCount" class="timer-num">0</div>
+          <div class="timer-label">يوم</div>
+        </div>
+        <div class="timer-box">
+          <div id="hoursCount" class="timer-num">00</div>
+          <div class="timer-label">ساعة</div>
+        </div>
+        <div class="timer-box">
+          <div id="minutesCount" class="timer-num">00</div>
+          <div class="timer-label">دقيقة</div>
+        </div>
+        <div class="timer-box">
+          <div id="secondsCount" class="timer-num">00</div>
+          <div class="timer-label">ثانية</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">قائمة الأغاني وإنتي بتقرأي 🎵</h2>
+      <p class="audio-note">اختاري الأغنية اللي تحبيها — الموبايل مش بيشغّل الصوت لوحده.</p>
+      <div id="playlist" class="playlist"></div>
+      <div class="player-controls">
+        <button id="prevTrackBtn" type="button" class="ctrl-btn">⏮ الأغنية السابقة</button>
+        <button id="nextTrackBtn" type="button" class="ctrl-btn">الأغنية التالية ⏭</button>
+      </div>
+      <audio id="bgSong" controls preload="metadata">
+        <source id="bgSongSource" src="media/song.mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">صورتين بحبهم 🤍</h2>
+      <div class="grid">
+        <figure>
+          <img src="media/photo1.jpg" alt="قعدة بحبها مع لوجي" />
+          <figcaption>قعدة بحبها أوي 🤍</figcaption>
+        </figure>
+        <figure>
+          <img src="media/photo2.jpg" alt="I love you لـ لولو" />
+          <figcaption>I love you — من غير لف ودوران 😌🤍</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">فيديوهات بتفكرني بيكي</h2>
+      <div class="grid">
+        <figure>
+          <video controls playsinline preload="metadata">
+            <source src="media/video1.mp4" type="video/mp4" />
+          </video>
+          <figcaption>أول ما شوفته جه في بالي إنتي 😂🤍</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="metadata">
+            <source src="media/video2.mp4" type="video/mp4" />
+          </video>
+          <figcaption>ده إحنا حرفيًا، ما تنكريش 😌</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section dua-card">
+      <h2 class="section-title">دعوة ليكي يا لوجي 🤲🤍</h2>
+      <p class="dua-text">يا رب،
+احفظ لوجي من كل شر، وريح قلبها، وطمّن بالها في كل خطوة.
+يا رب ابعد عنها أي زعل أو تعب أو ناس توجعها، وقرّب منها الخير والفرحة والناس اللي تصونها.
+يا رب حققلها اللي بتتمناه لو فيه خير ليها، ولو فيه أحلى منه ارزقها بيه وإنت راضي عنها.
+ويا رب لو لينا خير في بعض اجمعنا على خير وباركلنا، وخلّينا دايمًا سند لبعض مش وجع لبعض.
+آمين 🤍</p>
+    </section>
+
+    <p class="footer">12/12 • لوجي (لولو)</p>
+  </div>
+
+  <script>
+    const ACCEPTED = ['with you forever', 'with u forever'];
+
+    // غيّر التاريخ ده لأي تاريخ بداية عايزه بصيغة YYYY-MM-DDTHH:MM:SS
+    const START_DATE = new Date('2025-12-12T00:00:00');
+
+    // قائمة الأغاني — تأكد من مطابقة أسماء الملفات داخل مجلد media
+    const TRACKS = [
+      { title: 'أغنية 1', src: 'media/song.mp3' },
+      { title: 'أغنية 2', src: 'media/song2.mp3' }
+    ];
+
+    const form = document.getElementById('lockForm');
+    const input = document.getElementById('passwordInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const lockScreen = document.getElementById('lockScreen');
+    const siteContent = document.getElementById('siteContent');
+    const bgSong = document.getElementById('bgSong');
+    const bgSongSource = document.getElementById('bgSongSource');
+    const playlistEl = document.getElementById('playlist');
+    const prevTrackBtn = document.getElementById('prevTrackBtn');
+    const nextTrackBtn = document.getElementById('nextTrackBtn');
+    const videos = document.querySelectorAll('video');
+
+    const daysEl = document.getElementById('daysCount');
+    const hoursEl = document.getElementById('hoursCount');
+    const minutesEl = document.getElementById('minutesCount');
+    const secondsEl = document.getElementById('secondsCount');
+
+    let currentTrackIndex = 0;
+
+    function updateCounter() {
+      const now = new Date();
+      const diffMs = Math.max(0, now - START_DATE);
+      const totalSeconds = Math.floor(diffMs / 1000);
+
+      const days = Math.floor(totalSeconds /
